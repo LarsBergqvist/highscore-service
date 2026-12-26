@@ -21,11 +21,10 @@ variables:
 steps:
 
   - task: UseDotNet@2
-    displayName: "Install .NET Core SDK"
+    displayName: "Install .NET SDK"
     inputs:
-      version: 6.x
+      version: 10.x
       performMultiLevelLookup: true
-      includePreviewVersions: true # Required for preview versions
 
   - task: NuGetToolInstaller@1
 

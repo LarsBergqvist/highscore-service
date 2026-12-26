@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 using Core.CQRS.Queries;
 using System.Linq;
@@ -7,7 +8,7 @@ namespace Core.Tests
     public class QueriesTests: TestBase
     {
         [Fact]
-        public async void TestGetAllHighScoreLists()
+        public async Task TestGetAllHighScoreLists()
         {
             var highScoreLists = await Mediator.Send(new GetAllHighScoreLists.Request());
             Assert.NotNull(highScoreLists);
@@ -17,7 +18,7 @@ namespace Core.Tests
         }
 
         [Fact]
-        public async void TestGetAllHighScoreListById()
+        public async Task TestGetAllHighScoreListById()
         {
             var list = await Mediator.Send(new GetHighScoreListById.Request("1"));
             Assert.Equal(3, list.Results.Count);

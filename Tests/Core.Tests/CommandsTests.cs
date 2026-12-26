@@ -1,4 +1,5 @@
-﻿using Core.CQRS.Commands;
+﻿using System.Threading.Tasks;
+using Core.CQRS.Commands;
 using Core.CQRS.Queries;
 using Core.Models;
 using Xunit;
@@ -8,7 +9,7 @@ namespace Core.Tests
     public class CommandsTests : TestBase
     {
         [Fact]
-        public async void TestGetAllHighScoreLists()
+        public async Task TestGetAllHighScoreLists()
         {
             var input = new HighScoreListWriteModel
             {
@@ -19,14 +20,14 @@ namespace Core.Tests
             };
             
             var list = await Mediator.Send(new CreateHighScoreList.Request(input));
-            Assert.Equal(0, list.Results.Count);
+            Assert.Empty(list.Results);
             Assert.Equal("My game2", list.Name);
             Assert.Equal("Moves", list.Unit);
             Assert.True(list.LowIsBest);
         }
 
         [Fact]
-        public async void TestAddGameResult()
+        public async Task TestAddGameResult()
         {
             var list = await Mediator.Send(new GetHighScoreListById.Request("1"));
             Assert.Equal(3, list.Results.Count);
@@ -37,7 +38,7 @@ namespace Core.Tests
         }
 
         [Fact]
-        public async void TestAddGameResult_NoMatchingListId()
+        public async Task TestAddGameResult_NoMatchingListId()
         {
             var gameResult = new GameResult("MyName", 100);
             var result = await Mediator.Send(new AddGameResult.Request("2", gameResult));

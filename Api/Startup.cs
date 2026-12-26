@@ -1,12 +1,13 @@
 using Api.Middleware;
 using Core.Extensions;
 using Infrastructure.Extensions;
+using System.Collections.Generic;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 
 namespace Api;
 
@@ -49,14 +50,11 @@ public class Startup
                     Name = "ApiKey",
                     Description = "ApiKey for authorization",
                 });
-                c.AddSecurityRequirement(new OpenApiSecurityRequirement
+                c.AddSecurityRequirement(document => new OpenApiSecurityRequirement
                 {
                     {
-                        new OpenApiSecurityScheme
-                        {
-                            Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "ApiKey" }
-                        },
-                        new string[] { }
+                        new OpenApiSecuritySchemeReference("ApiKey", document, null),
+                        new List<string>()
                     }
                 });
 #endif

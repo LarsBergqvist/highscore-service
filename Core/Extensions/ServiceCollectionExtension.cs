@@ -10,7 +10,8 @@ public static class ServiceCollectionExtension
     {
         return services
                 .AddScoped<IGameResultHelper, GameResultHelper>()
-                .AddMediatR(typeof(ServiceCollectionExtension))
+                .AddMediatR(configuration =>
+                    configuration.RegisterServicesFromAssembly(typeof(ServiceCollectionExtension).Assembly))
             ;
     }
 }
